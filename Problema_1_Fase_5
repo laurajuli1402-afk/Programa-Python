@@ -1,0 +1,46 @@
+# Nombre del estudiante: Laura Julieth Gonzalez Fernandez
+# Grupo: 892
+# Centro: ECBTI
+# Código Fuente: autoría propia
+# Fase 5 - Evaluacion Final POA
+
+def clasificar_compromiso(duracion, clics):
+    """
+    Recibe la duracion de una sesion en segundos y su numero de clics.
+    Retorna: Alto, Bajo o Medio, segun las reglas del problema.
+    """
+    if duracion > 180 and clics > 8:
+        return "Alto"
+    elif duracion < 60 or clics < 3:
+        return "Bajo"
+    else:
+        return "Medio"
+
+
+def mostrar_informe(matriz_sesiones):
+    """Recorre la matriz y muestra el ID y la clasificacion de cada cliente."""
+    print("\nINFORME DE COMPROMISO DE SESIONES")
+    print("---------------------------------")
+    print(f'{"ID CLIENTE":<15}{"CLASIFICACION":<15}')
+    print("---------------------------------")
+
+    for sesion in matriz_sesiones:
+        identificacion = sesion[0]
+        duracion = sesion[1]
+        clics = sesion[2]
+
+        nivel = clasificar_compromiso(duracion, clics)
+        print(f'{identificacion:<15}{nivel:<15}')
+
+
+# Matriz: [ID del cliente, duracion en segundos, numero de clics]
+sesiones = [
+    ["C001", 240, 12],
+    ["C002", 45, 2],
+    ["C003", 120, 5],
+    ["C004", 200, 6],
+    ["C005", 50, 9]
+]
+
+# Ejecucion principal
+mostrar_informe(sesiones)
